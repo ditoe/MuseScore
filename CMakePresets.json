@@ -131,5 +131,12 @@
                 "CMAKE_BUILD_TYPE": "Debug"
             }
         }
-    ]
+      }
+    }
+  ],
+  "vendor": {
+    "qt-project.org/Presets": {
+      "checksum": "79XI+byrom4hwKcWEoewFI9gJYI="
+    }
+  }
 }
