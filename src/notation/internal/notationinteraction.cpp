@@ -6692,6 +6692,7 @@ void NotationInteraction::navigateToLyrics(bool back, bool moveOnly, bool end)
     track_idx_t track = lyrics->track();
     mu::engraving::Segment* segment = lyrics->segment();
     int verse = lyrics->verse();
+    int moveLyrics = lyrics->move_lyrics();
     mu::engraving::PlacementV placement = lyrics->placement();
     mu::engraving::PropertyFlags pFlags = lyrics->propertyFlags(mu::engraving::Pid::PLACEMENT);
     mu::engraving::FontStyle fStyle = lyrics->fontStyle();
@@ -6768,6 +6769,7 @@ void NotationInteraction::navigateToLyrics(bool back, bool moveOnly, bool end)
         cr = toChordRest(nextSegment->element(track));
         nextLyrics->setParent(cr);
         nextLyrics->setVerse(verse);
+        nextLyrics->setMove_lyrics(moveLyrics);
         nextLyrics->setTextStyleType(styleType);
         nextLyrics->setPlacement(placement);
         nextLyrics->setPropertyFlags(mu::engraving::Pid::PLACEMENT, pFlags);
@@ -6851,6 +6853,7 @@ void NotationInteraction::navigateToNextSyllable()
     track_idx_t toLyricTrack = track;
     Segment* segment = lyrics->segment();
     int verse = lyrics->verse();
+    int moveLyric = lyrics->move_lyrics();
     PlacementV placement = lyrics->placement();
     PropertyFlags pFlags = lyrics->propertyFlags(Pid::PLACEMENT);
     FontStyle fStyle = lyrics->fontStyle();
@@ -6935,6 +6938,7 @@ void NotationInteraction::navigateToNextSyllable()
             PartialLyricsLine* dash = Factory::createPartialLyricsLine(score()->dummy());
             dash->setIsEndMelisma(false);
             dash->setVerse(verse);
+            dash->setMove_lyrics(moveLyric);
             dash->setPlacement(placement);
             dash->setTick(initialCR->tick());
             dash->setTicks(Fraction(0, 1));
@@ -6949,6 +6953,7 @@ void NotationInteraction::navigateToNextSyllable()
             toLyrics->setTrack(track);
             toLyrics->setParent(initialCR);
             toLyrics->setVerse(verse);
+            toLyrics->setMove_lyrics(moveLyric);
             toLyrics->setTextStyleType(styleType);
             toLyrics->setPlacement(placement);
             toLyrics->setPropertyFlags(Pid::PLACEMENT, pFlags);
@@ -7030,6 +7035,7 @@ void NotationInteraction::navigateToNextSyllable()
         toLyrics->setParent(toLyricsChord);
 
         toLyrics->setVerse(verse);
+        toLyrics->setMove_lyrics(moveLyric);
         toLyrics->setTextStyleType(styleType);
 
         toLyrics->setPlacement(placement);
@@ -7067,6 +7073,7 @@ void NotationInteraction::navigateToNextSyllable()
         PartialLyricsLine* dash = Factory::createPartialLyricsLine(score()->dummy());
         dash->setIsEndMelisma(false);
         dash->setVerse(verse);
+        dash->setMove_lyrics(moveLyric);
         dash->setPlacement(lyrics->placement());
         dash->setTick(initialCR->tick());
         dash->setTicks(hasPrecedingRepeat ? Fraction(0, 1) : initialCR->ticks());
@@ -7106,6 +7113,7 @@ void NotationInteraction::navigateToLyricsVerse(MoveDirection direction)
     engraving::track_idx_t track = lyrics->track();
     ChordRest* cr = lyrics->chordRest();
     int verse = lyrics->verse();
+    int moveLyrics = lyrics->move_lyrics();
     mu::engraving::PlacementV placement = lyrics->placement();
     mu::engraving::PropertyFlags pFlags = lyrics->propertyFlags(mu::engraving::Pid::PLACEMENT);
     mu::engraving::FontStyle fStyle = lyrics->fontStyle();
@@ -7132,6 +7140,7 @@ void NotationInteraction::navigateToLyricsVerse(MoveDirection direction)
         lyrics->setTrack(track);
         lyrics->setParent(cr);
         lyrics->setVerse(verse);
+        lyrics->setMove_lyrics(verse);
         lyrics->setTextStyleType(styleType);
         lyrics->setPlacement(placement);
         lyrics->setPropertyFlags(mu::engraving::Pid::PLACEMENT, pFlags);
@@ -7714,6 +7723,7 @@ void NotationInteraction::addMelisma()
     track_idx_t track = lyrics->track();
     Segment* segment = lyrics->segment();
     int verse = lyrics->verse();
+    int moveLyrics = lyrics->move_lyrics();
     PlacementV placement = lyrics->placement();
     PropertyFlags pFlags = lyrics->propertyFlags(Pid::PLACEMENT);
     FontStyle fStyle = lyrics->fontStyle();
@@ -7828,6 +7838,7 @@ void NotationInteraction::addMelisma()
             PartialLyricsLine* melisma = Factory::createPartialLyricsLine(score()->dummy());
             melisma->setIsEndMelisma(true);
             melisma->setVerse(verse);
+            melisma->setMove_lyrics(moveLyrics);
             melisma->setPlacement(lyrics->placement());
             melisma->setTick(initialCR->tick());
             melisma->setTicks(initialCR->ticks());
@@ -7876,6 +7887,7 @@ void NotationInteraction::addMelisma()
         toLyrics->setParent(nextCR);
 
         toLyrics->setVerse(verse);
+        toLyrics->setMove_lyrics(moveLyrics);
         const TextStyleType styleType(toLyrics->isEven() ? TextStyleType::LYRICS_EVEN : TextStyleType::LYRICS_ODD);
         toLyrics->setTextStyleType(styleType);
 
@@ -7912,6 +7924,7 @@ void NotationInteraction::addMelisma()
         PartialLyricsLine* melisma = Factory::createPartialLyricsLine(score()->dummy());
         melisma->setIsEndMelisma(true);
         melisma->setVerse(verse);
+        melisma->setMove_lyrics(moveLyrics);
         melisma->setPlacement(lyrics->placement());
         melisma->setTick(initialCR->tick());
         melisma->setTicks(initialCR->ticks());
@@ -7954,6 +7967,7 @@ void NotationInteraction::addLyricsVerse()
 
     score()->startCmd(TranslatableString("undoableAction", "Add lyrics verse"));
     int newVerse = oldLyrics->verse() + 1;
+    int newMove = oldLyrics->move_lyrics();
 
     mu::engraving::Lyrics* lyrics = Factory::createLyrics(oldLyrics->chordRest());
     lyrics->setTrack(oldLyrics->track());
@@ -7962,6 +7976,7 @@ void NotationInteraction::addLyricsVerse()
     lyrics->setPropertyFlags(mu::engraving::Pid::PLACEMENT, oldLyrics->propertyFlags(mu::engraving::Pid::PLACEMENT));
 
     lyrics->setVerse(newVerse);
+    lyrics->setMove_lyrics(newMove);
     const mu::engraving::TextStyleType styleType(lyrics->isEven() ? TextStyleType::LYRICS_EVEN : TextStyleType::LYRICS_ODD);
     lyrics->setTextStyleType(styleType);
 
