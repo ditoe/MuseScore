@@ -245,8 +245,7 @@ bool UiContextResolver::isShortcutContextAllowed(const std::string& scContext) c
         if (!notation) {
             return false;
         }
-        auto noteInput = notation->interaction()->noteInput();
-        return notation->interaction()->isTextEditingStarted() && !(noteInput->state().staffGroup() == mu::engraving::StaffGroup::CIPHER);
+        return notation->interaction()->isTextEditingStarted();
     } else if (CTX_NOTATION_LIST_SELECTION == scContext) {
         if (!matchWithCurrent(context::UiCtxProjectFocused)) {
             return false;
