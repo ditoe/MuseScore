@@ -84,7 +84,17 @@ void TupletLayout::layout(Tuplet* item, LayoutContext& ctx)
         b.setCoords(item->bracketL[1].x(), item->bracketL[1].y(), item->bracketL[3].x(), item->bracketL[3].y());
         r |= b;
     }
+    if (item->hasSlur() && !item->get_SlurPath().isEmpty()) {
+        r |= item->get_SlurPath().boundingRect();
+    }
     item->setbbox(r);
+    Shape tupleShape = ldata->shape();
+
+    if (item->hasSlur() && !item->get_SlurPath().isEmpty()) {
+        const RectF slurBox = item->get_SlurPath().boundingRect();
+        tupleShape.add(Shape(slurBox, item));
+    }
+    ldata->setShape(tupleShape);
 
     if (!item->cross()) {
         Autoplace::autoplaceMeasureElement(item, item->mutldata(), item->isUp(), /* add to skyline */ true);
@@ -269,6 +279,9 @@ void TupletLayout::computeStartEndCR(Tuplet* item, const ChordRest** cr1, const 
 
 void TupletLayout::layoutBracket(Tuplet* item, const ChordRest* cr1, const ChordRest* cr2, LayoutContext& ctx)
 {
+    item->setHasSlur(false);
+    item->set_SlurPath(PainterPath());
+
     const MStyle& style = ctx.conf().style();
     double spatium = item->spatium();
 
@@ -547,6 +560,11 @@ void TupletLayout::layoutBracket(Tuplet* item, const ChordRest* cr1, const Chord
     item->p1().ry() -= yOffset;
     item->p2().ry() -= yOffset;
 
+    if (item->staff()->isCipherStaff(item->tick())) {
+        qreal distanc = 0.0;// cipherHigth* style.styleD(Sid::cipherTupletSlurdistans);
+        item->p1().ry() = distanc;
+        item->p2().ry() = distanc;
+    }
     if (style.styleB(Sid::tupletExtendToEndOfDuration)) {
         extendToEndOfDuration(item, toChordRest(cr2));
     }
@@ -598,14 +616,14 @@ void TupletLayout::layoutBracket(Tuplet* item, const ChordRest* cr1, const Chord
             qreal higth = 20 * item->mag() +
                 ((h / widthx) * widthx * 0.1);
             qreal shift = 0.0;
-            qreal distanc = 0.0;
+            qreal distanc = style.styleMM(Sid::tupletBracketHookHeight) * item->mag();
             qreal ecke = widthx * 0.1;
             qreal uberhang = 0;
             if (item->staff()->isCipherStaff(item->tick())) {
                 higth = cipherHigth * style.styleD(Sid::cipherTupletSlurhigth) +
                     ((h / widthx) * widthx * style.styleD(Sid::cipherSlurEckenform));
                 shift = cipherHigth * style.styleD(Sid::cipherTupletSlurshift);
-                distanc = cipherHigth * style.styleD(Sid::cipherTupletSlurdistans);
+                distanc += cipherHigth * style.styleD(Sid::cipherTupletSlurdistans);
                 ecke = widthx * style.styleD(Sid::cipherTupletSlurEcke);
                 uberhang = cipherHigth * style.styleD(Sid::cipherTupletSluruberhang);
             }
@@ -630,14 +648,14 @@ void TupletLayout::layoutBracket(Tuplet* item, const ChordRest* cr1, const Chord
             qreal higth = 20 * item->mag() +
                 ((h / widthx) * widthx * 0.1);
             qreal shift = 0.0;
-            qreal distanc = 0.0;
+            qreal distanc = style.styleMM(Sid::tupletBracketHookHeight) * item->mag();
             qreal ecke = widthx * 0.1;
             qreal uberhang = 0;
             if (item->staff()->isCipherStaff(item->tick())) {
                 higth = cipherHigth * style.styleD(Sid::cipherTupletSlurhigth) +
                     ((h / widthx) * widthx * style.styleD(Sid::cipherSlurEckenform));
                 shift = cipherHigth * style.styleD(Sid::cipherTupletSlurshift);
-                distanc = cipherHigth * style.styleD(Sid::cipherTupletSlurdistans);
+                distanc += cipherHigth * style.styleD(Sid::cipherTupletSlurdistans);
                 ecke = widthx * style.styleD(Sid::cipherTupletSlurEcke);
                 uberhang = cipherHigth * style.styleD(Sid::cipherTupletSluruberhang);
             }

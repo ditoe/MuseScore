@@ -261,7 +261,7 @@
        </sizepolicy>
       </property>
       <property name="currentIndex">
-       <number>40</number>
+       <number>13</number>
       </property>
       <widget class="QWidget" name="PageScore">
        <layout class="QVBoxLayout" name="verticalLayout_20">
@@ -6076,8 +6076,8 @@
                <rect>
                 <x>0</x>
                 <y>0</y>
-                <width>475</width>
-                <height>516</height>
+                <width>660</width>
+                <height>748</height>
                </rect>
               </property>
               <layout class="QGridLayout" name="gridLayout_54" rowstretch="0,0,0,2">
@@ -6558,6 +6558,11 @@
                     <item>
                      <property name="text">
                       <string>Bracket</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Slur</string>
                      </property>
                     </item>
                     <item>
@@ -7072,8 +7077,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>543</width>
-             <height>619</height>
+             <width>664</width>
+             <height>771</height>
             </rect>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_68">
@@ -10324,8 +10329,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>631</width>
-             <height>688</height>
+             <width>684</width>
+             <height>791</height>
             </rect>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_64" stretch="0,0,2">
@@ -11913,8 +11918,8 @@ followed by dashes</string>
                <rect>
                 <x>0</x>
                 <y>0</y>
-                <width>477</width>
-                <height>672</height>
+                <width>655</width>
+                <height>746</height>
                </rect>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_40">
@@ -12506,8 +12511,8 @@ followed by dashes</string>
                 <rect>
                  <x>0</x>
                  <y>0</y>
-                 <width>317</width>
-                 <height>603</height>
+                 <width>398</width>
+                 <height>746</height>
                 </rect>
                </property>
                <layout class="QGridLayout" name="gridLayout_30">
